@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دبیرخانه اقوام و طوایف ایران</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand: #E9DFC7;
+    --sand-deep: #DCCEA9;
+    --indigo: #1E3A5C;
+    --indigo-deep: #142942;
+    --crimson: #9B3A34;
+    --gold: #B8862E;
+    --ink: #29231C;
+    --paper: #F4EEDD;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Vazirmatn', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+
+  /* ---------- pattern divider (signature element) ---------- */
+  .motif{
+    width:100%;
+    height:22px;
+    background-image: repeating-linear-gradient(135deg, var(--crimson) 0 3px, transparent 3px 16px),
+                       repeating-linear-gradient(45deg, var(--indigo) 0 3px, transparent 3px 16px);
+    background-position: 0 0, 0 0;
+    background-size: 32px 22px, 32px 22px;
+    opacity:0.9;
+  }
+  .motif.light{
+    background-image: repeating-linear-gradient(135deg, var(--gold) 0 2px, transparent 2px 14px),
+                       repeating-linear-gradient(45deg, var(--sand-deep) 0 2px, transparent 2px 14px);
+  }
+
+  /* ---------- header / nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background: var(--paper);
+    border-bottom:1px solid rgba(0,0,0,0.08);
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    font-weight:800; font-size:18px; color:var(--indigo-deep);
+  }
+  .brand-mark{
+    width:34px; height:34px; border-radius:50%;
+    background: conic-gradient(var(--crimson) 0turn 0.25turn, var(--indigo) 0.25turn 0.5turn, var(--gold) 0.5turn 0.75turn, var(--crimson) 0.75turn 1turn);
+    flex-shrink:0;
+  }
+  nav ul{
+    display:flex; gap:30px; list-style:none;
+  }
+  nav a{
+    font-size:15px; font-weight:500; text-decoration:none;
+    color:var(--ink); opacity:0.75; transition:opacity .2s;
+  }
+  nav a:hover{opacity:1;}
+  .nav-toggle{display:none;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background: var(--indigo-deep);
+    color: var(--paper);
+    padding:90px 28px 70px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(135deg, rgba(184,134,46,0.10) 0 2px, transparent 2px 34px),
+                       repeating-linear-gradient(45deg, rgba(155,58,52,0.10) 0 2px, transparent 2px 34px);
+    pointer-events:none;
+  }
+  .hero-inner{
+    max-width:960px; margin:0 auto; position:relative; text-align:center;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:13px; letter-spacing:2px; font-weight:600;
+    color: #E7C77A;
+    border:1px solid rgba(231,199,122,0.4);
+    padding:6px 18px; border-radius:999px;
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(34px, 5.5vw, 60px);
+    font-weight:800; line-height:1.35;
+    margin-bottom:22px;
+  }
+  .hero p.lead{
+    font-size:18px; color:#D8CDB4; max-width:680px; margin:0 auto 34px;
+    font-weight:300;
+  }
+  .hero-stats{
+    display:flex; justify-content:center; gap:0; flex-wrap:wrap;
+    margin-top:46px;
+  }
+  .hstat{
+    padding:0 34px; text-align:center;
+    border-inline-start:1px solid rgba(255,255,255,0.15);
+  }
+  .hstat:first-child{border-inline-start:none;}
+  .hstat .num{
+    font-size:28px; font-weight:800; color:#E7C77A; display:block;
+  }
+  .hstat .lbl{font-size:13px; color:#B9AD90; margin-top:4px; display:block;}
+
+  .cta-row{margin-top:40px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:14px 32px; border-radius:6px;
+    font-weight:700; font-size:15px; text-decoration:none; transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary{background:var(--gold); color:var(--indigo-deep);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 22px rgba(184,134,46,0.35);}
+  .btn-ghost{border:1px solid rgba(244,238,221,0.4); color:var(--paper);}
+  .btn-ghost:hover{background:rgba(244,238,221,0.08);}
+
+  /* ---------- sections ---------- */
+  section{padding:86px 28px;}
+  .container{max-width:1080px; margin:0 auto;}
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head .tag{
+    font-size:13px; font-weight:700; letter-spacing:1.5px; color:var(--crimson);
+    display:block; margin-bottom:10px;
+  }
+  .section-head h2{
+    font-size:clamp(26px, 3.4vw, 38px); font-weight:800; color:var(--indigo-deep);
+  }
+  .section-head p{margin-top:16px; font-size:16px; color:#4A4236; font-weight:300;}
+
+  /* about */
+  .about-grid{
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap:56px; align-items:start;
+  }
+  .about-grid p{font-size:16px; color:#3A3428; margin-bottom:18px; font-weight:300;}
+  .quote-card{
+    background:var(--paper); border-inline-start:4px solid var(--crimson);
+    padding:28px 26px; border-radius:2px;
+    font-size:16px; color:var(--indigo-deep); font-weight:500;
+  }
+
+  /* budget */
+  .budget{background:var(--paper);}
+  .bud-total{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:40px;
+    flex-wrap:wrap;
+  }
+  .bud-total .amount{font-size:44px; font-weight:800; color:var(--indigo-deep);}
+  .bud-total .unit{font-size:16px; color:#6b6350;}
+  .bud-list{display:flex; flex-direction:column; gap:18px;}
+  .bud-item{
+    display:grid; grid-template-columns: 170px 1fr 110px; align-items:center; gap:18px;
+  }
+  .bud-item .name{font-size:15px; font-weight:600; color:var(--ink);}
+  .bud-track{
+    height:12px; background:var(--sand-deep); border-radius:999px; overflow:hidden;
+  }
+  .bud-fill{
+    height:100%; border-radius:999px;
+    background:linear-gradient(90deg, var(--crimson), var(--gold));
+  }
+  .bud-item .val{font-size:14px; color:#5c5342; text-align:left; direction:ltr; font-weight:600;}
+
+  /* timeline */
+  .timeline{
+    position:relative;
+    padding-inline-start:34px;
+    border-inline-start:2px solid var(--sand-deep);
+  }
+  .t-item{position:relative; padding-bottom:44px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content: attr(data-n);
+    position:absolute; inset-inline-start:-46px; top:0;
+    width:32px; height:32px; border-radius:50%;
+    background:var(--indigo); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:800;
+  }
+  .t-item h3{font-size:18px; font-weight:700; color:var(--indigo-deep); margin-bottom:8px;}
+  .t-item .month{font-size:13px; color:var(--crimson); font-weight:700; letter-spacing:1px; margin-bottom:6px; display:block;}
+  .t-item p{font-size:15px; color:#4A4236; font-weight:300; max-width:620px;}
+
+  /* pillars */
+  .pillars{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:24px;
+  }
+  .pillar{
+    background:var(--paper); padding:30px 24px; border-radius:6px;
+    border-top:3px solid var(--gold);
+  }
+  .pillar h4{font-size:17px; font-weight:700; color:var(--indigo-deep); margin-bottom:10px;}
+  .pillar p{font-size:14px; color:#5c5342; font-weight:300;}
+
+  /* footer / cta */
+  footer{
+    background:var(--indigo-deep); color:var(--paper);
+    padding:70px 28px 34px;
+  }
+  .foot-cta{
+    max-width:760px; margin:0 auto 50px; text-align:center;
+  }
+  .foot-cta h2{font-size:clamp(24px,3vw,32px); font-weight:800; margin-bottom:16px;}
+  .foot-cta p{color:#C9BE9F; font-weight:300; margin-bottom:30px;}
+  .foot-grid{
+    max-width:1080px; margin:0 auto; display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:24px; padding-top:34px; border-top:1px solid rgba(255,255,255,0.12);
+    font-size:14px; color:#9E9478;
+  }
+
+  @media (max-width:760px){
+    nav ul{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .bud-item{grid-template-columns:100px 1fr 90px; gap:12px;}
+    .hstat{padding:0 18px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand"><span class="brand-mark"></span> دبیرخانه اقوام و طوایف ایران</div>
+    <nav>
+      <ul>
+        <li><a href="#about">درباره طرح</a></li>
+        <li><a href="#budget">بودجه</a></li>
+        <li><a href="#timeline">برنامه زمانی</a></li>
+        <li><a href="#contact">همکاری</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">میزبانی استان سیستان و بلوچستان &middot; سال مالی ۱۴۰۵</span>
+    <h1>ثبت، پیوند و بزرگداشت<br>اقوام و طوایف ایران‌زمین</h1>
+    <p class="lead">
+      دبیرخانه‌ای دائمی برای پژوهش، مستندسازی و معرفی سرمایه‌های فرهنگی اقوام کشور؛
+      نقطه‌ی تلاقی معتمدین طوایف، پژوهشگران و نهادهای فرهنگی در قالب یک برنامه‌ی یک‌ساله.
+    </p>
+    <div class="cta-row">
+      <a href="#about" class="btn btn-primary">آشنایی با طرح</a>
+      <a href="#timeline" class="btn btn-ghost">مشاهده برنامه زمانی</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="num">۵</span><span class="lbl">میلیارد تومان سقف اعتبار</span></div>
+      <div class="hstat"><span class="num">۱۲</span><span class="lbl">ماه اجرای برنامه</span></div>
+      <div class="hstat"><span class="num">۶</span><span class="lbl">حوزه اصلی هزینه‌کرد</span></div>
+      <div class="hstat"><span class="num">۵۰۰+</span><span class="lbl">میهمان جشنواره ملی</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="motif"></div>
+
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">مقدمه اجرایی</span>
+      <h2>چرا این دبیرخانه لازم است</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>
+          با عنایت به منویات مقام معظم رهبری در خصوص همبستگی اقوام و لزوم ثبت و احیای سرمایه‌های فرهنگی
+          استان سیستان و بلوچستان، این طرح با هدف ایجاد ساختاری دائمی برای همگرایی، پژوهش و معرفی
+          ظرفیت‌های قومیتی تدوین گردیده است.
+        </p>
+        <p>
+          دبیرخانه در طول یک سال مالی، از زیرساخت و فراخوان ملی تا برگزاری جشنواره و انتشار آثار پژوهشی
+          را در قالب برنامه‌ای منسجم پیش می‌برد؛ برنامه‌ای که در بخش «برنامه زمانی» به‌تفصیل آمده است.
+        </p>
+      </div>
+      <div class="quote-card">
+        هدف نهایی، تبدیل دبیرخانه به مرجعی پایدار برای تاریخ شفاهی، هنر و هویت طوایف ایران است؛
+        نهادی که پس از پایان جشنواره نیز به فعالیت خود ادامه می‌دهد.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="motif light"></div>
+
+<section id="pillars" style="background:var(--paper);">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">حوزه‌های فعالیت</span>
+      <h2>ستون‌های اجرای طرح</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <h4>زیرساخت و فناوری</h4>
+        <p>راه‌اندازی دفتر، تجهیزات و پورتال اختصاصی دبیرخانه برای ثبت و آرشیو دیجیتال آثار.</p>
+      </div>
+      <div class="pillar">
+        <h4>پژوهش میدانی</h4>
+        <p>اعزام تیم‌های مستندساز به مناطق بلوچ‌نشین و سیستانی برای ثبت تاریخ شفاهی.</p>
+      </div>
+      <div class="pillar">
+        <h4>جشنواره ملی «آیین اقوام»</h4>
+        <p>رویدادی سه‌روزه با حضور معتمدین طوایف، داوران و میهمانان از سراسر کشور.</p>
+      </div>
+      <div class="pillar">
+        <h4>نشر و مستندسازی</h4>
+        <p>تولید فیلم مستند، کتاب و آرشیو تصویری از دستاوردهای طرح برای نسل‌های آینده.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="budget" class="budget">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">ریز بودجه ۱۴۰۵</span>
+      <h2>سهم هر حوزه از اعتبار طرح</h2>
+      <p>مجموع اعتبار مصوب برای سال مالی ۱۴۰۵، تفکیک‌شده در شش حوزه‌ی اصلی هزینه‌کرد.</p>
+    </div>
+    <div class="bud-total"><span class="amount">۵,۰۰۰,۰۰۰,۰۰۰</span><span class="unit">تومان &nbsp;/&nbsp; سقف اعتبار کل طرح</span></div>
+    <div class="bud-list">
+      <div class="bud-item">
+        <span class="name">برگزاری جشنواره ملی</span>
+        <div class="bud-track"><div class="bud-fill" style="width:100%"></div></div>
+        <span class="val">۲,۲۰۰,۰۰۰,۰۰۰</span>
+      </div>
+      <div class="bud-item">
+        <span class="name">هزینه‌های جاری (۱۲ ماهه)</span>
+        <div class="bud-track"><div class="bud-fill" style="width:32%"></div></div>
+        <span class="val">۷۰۰,۰۰۰,۰۰۰</span>
+      </div>
+      <div class="bud-item">
+        <span class="name">زیرساخت و تجهیزات</span>
+        <div class="bud-track"><div class="bud-fill" style="width:36%"></div></div>
+        <span class="val">۸۰۰,۰۰۰,۰۰۰</span>
+      </div>
+      <div class="bud-item">
+        <span class="name">تبلیغات و برندینگ</span>
+        <div class="bud-track"><div class="bud-fill" style="width:23%"></div></div>
+        <span class="val">۵۰۰,۰۰۰,۰۰۰</span>
+      </div>
+      <div class="bud-item">
+        <span class="name">مستندسازی و نشر</span>
+        <div class="bud-track"><div class="bud-fill" style="width:20%"></div></div>
+        <span class="val">۴۵۰,۰۰۰,۰۰۰</span>
+      </div>
+      <div class="bud-item">
+        <span class="name">طراحی و توسعه وب</span>
+        <div class="bud-track"><div class="bud-fill" style="width:16%"></div></div>
+        <span class="val">۳۵۰,۰۰۰,۰۰۰</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="motif"></div>
+
+<section id="timeline">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">گانت چارت پروژه &middot; ۱۴۰۵</span>
+      <h2>برنامه زمانی شش ماه نخست</h2>
+      <p>مسیر اجرای طرح از انتصاب دبیر تا رونمایی از پورتال و انتخاب آثار برتر جشنواره.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item" data-n="۱">
+        <span class="month">فروردین</span>
+        <h3>شروع کار و چارچوب‌سازی</h3>
+        <p>انتصاب رسمی دبیر و اعضای شورای سیاست‌گذاری، ابلاغ آیین‌نامه مالی و اداری، عقد قرارداد با مشاوران فنی.</p>
+      </div>
+      <div class="t-item" data-n="۲">
+        <span class="month">اردیبهشت</span>
+        <h3>زیرساخت فیزیکی و نرم‌افزاری</h3>
+        <p>استقرار دفتر دبیرخانه و نصب تجهیزات، آغاز طراحی وب‌سایت و اپلیکیشن، مکاتبه با دانشگاه‌های کشور.</p>
+      </div>
+      <div class="t-item" data-n="۳">
+        <span class="month">خرداد</span>
+        <h3>آغاز فراخوان ملی</h3>
+        <p>انتشار رسمی فراخوان جشنواره در رسانه‌های معتبر و برگزاری نشست با معتمدین طوایف استان.</p>
+      </div>
+      <div class="t-item" data-n="۴">
+        <span class="month">تیر</span>
+        <h3>پژوهش و مستندسازی میدانی</h3>
+        <p>اعزام سه تیم مستندساز به مناطق بلوچ‌نشین و سیستانی، ضبط مصاحبه‌های تاریخ شفاهی، اخذ مجوزهای لازم.</p>
+      </div>
+      <div class="t-item" data-n="۵">
+        <span class="month">مرداد</span>
+        <h3>دریافت و دسته‌بندی آثار</h3>
+        <p>دریافت مقالات، فیلم‌های کوتاه و مجموعه عکس؛ تولید تیزرهای اطلاع‌رسانی برای شبکه‌های اجتماعی.</p>
+      </div>
+      <div class="t-item" data-n="۶">
+        <span class="month">شهریور</span>
+        <h3>داوری مقدماتی و انتخاب آثار</h3>
+        <p>داوری اولیه توسط هیأت داوران، اعلام آثار راه‌یافته به مرحله نهایی، رونمایی رسمی از پورتال.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="foot-cta">
+    <h2>مایل به همکاری با دبیرخانه هستید؟</h2>
+    <p>پژوهشگران، معتمدین طوایف و نهادهای فرهنگی می‌توانند برای مشارکت در این طرح با ما در ارتباط باشند.</p>
+    <div class="cta-row">
+      <a href="#" class="btn btn-primary">ارسال درخواست همکاری</a>
+      <a href="#" class="btn btn-ghost">دریافت سند کامل طرح</a>
+    </div>
+  </div>
+  <div class="foot-grid">
+    <span>دبیرخانه اقوام و طوایف ایران &copy; ۱۴۰۵</span>
+    <span>میزبانی استان سیستان و بلوچستان</span>
+  </div>
+</footer>
+
+</body>
+</html>
